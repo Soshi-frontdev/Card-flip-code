@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        background-color: mediumseagreen;
+      }
+      .int {
+        background-color: white;
+      }
+      .but {
+        background-color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Enter Text Display on Yellow Page</h1>
+    <br />
+    <br />
+    <input class="int" type="text" placeholder="Type Something ..." id="inpt" />
+    <button class="but" id="btn">Show On Yellow Page</button>
+    <script>
+      let input = document.getElementById("inpt");
+      let btn = document.getElementById("btn");
+      btn.addEventListener("click", function () {
+        let input1 = input.value;
+        let dv1 = document.createElement("div")
+        dv1.style.backgroundColor = `yellow`;
+        dv1.style.width =10000+ `px`;
+        dv1.style.height =10000 +`px`;
+        document.body.append(dv1)
+      });
+    </script>
+  </body>
+</html>

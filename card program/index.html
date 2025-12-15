@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Flip Program</title>
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+
+            background: radial-gradient(circle at top left, #ff66ff 0%, transparent 40%),
+                radial-gradient(circle at bottom right, #66ccff 0%, transparent 45%),
+                linear-gradient(135deg, #0b0014 0%, #3c0078 30%, #9b1dff 60%, #ffb3ff 100%);
+            display: flex;
+            justify-content: center;
+
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+
+        .card-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+
+        }
+
+
+        .card {
+            width: 160px;
+            height: 240px;
+            perspective: 1000px;
+ 
+        }
+
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+
+
+        .card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-face img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+
+        .title {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="title">Hover over the card to flip it</div>
+
+    <div class="card-wrapper">
+     
+        <div class="card">
+            <div class="card-inner">
+  
+                <div class="card-face card-front">
+                    <img src="images.jpg" alt="Front image 1">
+                </div>
+
+                <div class="card-face card-back">
+                    <img src="images (1).jpg" alt="Back image 1">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+
+                <div class="card-face card-front">
+                    <img src="images.png" alt="Front image 2">
+                </div>
+
+                <div class="card-face card-back">
+                    <img src="images (1).png" alt="Back image 2">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
